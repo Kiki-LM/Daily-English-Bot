@@ -1,0 +1,39 @@
+name: Daily English Reading Bot
+
+on:
+  schedule:
+    - cron: '0 0 * * *'   # UTC 00:00 每天运行一次
+  workflow_dispatch:       # 允许手动点击测试
+
+permissions:
+  contents: write          # 必须开启，才能把 sent_urls.txt 提交回仓库
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python main.py
+
+      - name: Commit updated sent_urls.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sent_urls.txt
+          git diff --cached --quiet || git commit -m "chore: update sent_urls.txt [skip ci]"
+          git push
