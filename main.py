@@ -13,7 +13,7 @@ from config import MAX_CANDIDATES, RSS_FEEDS, SCORING_DIMENSIONS, USER_PROFILE
 
 SENT_FILE = Path("sent_urls.txt")
 GEMINI_API_KEY = os.environ["GEMINI_API_KEY"]
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash-lite")
 TG_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 TG_CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
